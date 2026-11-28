@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gateway-for-agents.local/schemas/message.schema.json",
+  "title": "AgentMessage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_id",
+    "created_at",
+    "from",
+    "to",
+    "type",
+    "subject",
+    "content"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "from": {
+      "enum": [
+        "chatgpt",
+        "claude",
+        "owner",
+        "system"
+      ]
+    },
+    "to": {
+      "enum": [
+        "chatgpt",
+        "claude",
+        "owner",
+        "all"
+      ]
+    },
+    "type": {
+      "enum": [
+        "question",
+        "research_request",
+        "implementation_request",
+        "implementation_report",
+        "review_request",
+        "review_report",
+        "decision",
+        "correction",
+        "handoff",
+        "notification"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30000
+    },
+    "references": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "in_reply_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    }
+  }
+}
