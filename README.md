@@ -45,6 +45,16 @@ These are default role boundaries, not exclusive permissions.
 | `schemas/` | Machine-readable data contracts |
 | `server/` | Planned MCP server implementation |
 
+## Fetch-from-Git skill
+
+The repository includes a reusable Agent Skill for retrieving owner context from this private GitHub repository:
+
+- Canonical shared skill: `.agents/skills/fetch-from-git/SKILL.md`
+- Claude Code discovery mirror: `.claude/skills/fetch-from-git/SKILL.md`
+- Repository-level trigger instructions: `AGENTS.md`
+
+Activate it whenever a task depends on the owner's background, preferences, studies, projects, or previous decisions. It searches this repository, fetches full files from `main`, verifies stale context, and cites source paths. The two skill files are kept identical.
+
 ## First reads for a new agent session
 
 1. `core/OPERATING_RULES.md`
